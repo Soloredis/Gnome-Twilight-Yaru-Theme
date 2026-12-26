@@ -129,13 +129,38 @@ Then pick one in **Settings → Appearance**. If Settings was already open, clos
 
 If you only want one or two, download them from the [wallpapers folder](wallpapers).
 
-**To remove them:**
+### A new one every day
+
+This adds the wallpapers too, and sets up a slideshow that changes them once a day:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/wallpapers.sh | bash -s -- --slideshow
+```
+
+**Log out and back in to start it.**
+
+It installs [Wallpaper Slideshow](https://extensions.gnome.org/extension/6281/wallpaper-slideshow/) by andrew_z, copies the wallpapers to `TwilightWallpapers` in your Pictures folder, and uses these settings:
+
+| Setting | Value |
+| --- | --- |
+| Slideshow Directory | `Pictures/TwilightWallpapers` |
+| Slideshow Queue Sorting | Random |
+| Shuffle Slideshow on Completion | On |
+| Slide Duration | 24 hours |
+| Use Absolute Time Elapsed for Slide Duration | On, so the 24 hours keep counting while your computer is off |
+| Image Adjustment | Zoom |
+
+To change the wallpaper early, use the skip button in Quick Settings. You can add your own pictures to the folder too.
+
+If you switch looks or uninstall the full setup later, the slideshow may be turned off. Run the command again to turn it back on.
+
+### Remove the wallpapers
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/wallpapers.sh | bash -s -- --remove
 ```
 
-If you're using one of them at the time, your wallpaper goes back to GNOME's default.
+If you set up the slideshow, this undoes it and puts back your old wallpaper and settings. It also removes the extension, unless you already had it. If you only added the wallpapers and are using one of them, your wallpaper goes back to GNOME's default.
 
 ## Ubuntu + GNOME 50
 
