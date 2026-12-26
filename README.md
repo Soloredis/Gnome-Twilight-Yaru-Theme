@@ -10,7 +10,7 @@ This isn't Ubuntu's Yaru theme. The name is there because [Blur my Shell needs i
 
 Made for GNOME 51. Other versions may work but haven't been tried.
 
-It comes in two parts. **Part 2 is optional**, and it includes Part 1, so you only run one command.
+It comes in three parts. **Part 2 is optional**, and it includes Part 1, so you only run one of them. [Part 3](#part-3-wallpapers-optional) is 21 matching wallpapers, also optional.
 
 | | [Part 1: Theme only](#part-1-theme-only) | [Part 2: Full setup](#part-2-full-setup-optional) |
 | --- | --- | --- |
@@ -113,6 +113,30 @@ User Themes, Blur my Shell, Simple Desktop, SimpleWeather, Just Perfection, Mosa
 
 I use [Adwair](https://github.com/kusaida/Adwair). It isn't downloaded for you. If you install it first, the full setup selects it.
 
+## Part 3: Wallpapers (optional)
+
+21 abstract wallpapers in black and grey, made to go with this setup. They're all 4K, and they work with or without the theme.
+
+![Crossing on my desktop](screenshots/wallpaper-desktop.jpg)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/wallpapers.sh | bash
+```
+
+Then pick one in **Settings → Appearance**. If Settings was already open, close and reopen it. This doesn't change your current wallpaper, and you don't need to log out.
+
+![All 21 wallpapers](screenshots/wallpapers.jpg)
+
+If you only want one or two, download them from the [wallpapers folder](wallpapers).
+
+**To remove them:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/wallpapers.sh | bash -s -- --remove
+```
+
+If you're using one of them at the time, your wallpaper goes back to GNOME's default.
+
 ## Ubuntu + GNOME 50
 
 Ubuntu adds its own dock and tiling, and both get in the way here. I suggest turning them off:
@@ -177,7 +201,7 @@ Going the other way? Follow the [same steps in the MacOS-Style-Gnome README](htt
 curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/uninstall.sh | bash
 ```
 
-This works for both parts. It removes the theme and puts your old settings back. The extensions stay on your computer, but any that the full setup turned on are turned off again.
+This works for Parts 1 and 2. It removes the theme and puts your old settings back. The extensions stay on your computer, but any that the full setup turned on are turned off again. The [wallpapers](#part-3-wallpapers-optional) have their own remove command.
 
 **To delete the extensions as well:**
 
