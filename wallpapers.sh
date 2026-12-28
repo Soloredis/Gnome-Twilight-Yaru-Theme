@@ -1,25 +1,20 @@
 #!/usr/bin/env bash
 # Adds the 21 Twilight wallpapers, so you can pick them in Settings > Appearance.
-# It doesn't change your current wallpaper unless you ask for the slideshow.
-# Safe to run again.
+# It doesn't change your current wallpaper. Safe to run again.
 #
 # Options:
-#   --slideshow   Also set up Wallpaper Slideshow (by andrew_z) to change them daily
-#   --remove      Delete the wallpapers, and undo the slideshow if it was set up
+#   --remove   Delete the wallpapers this added
 set -euo pipefail
 
 REPO_URL="${DARKTEXT_URL:-https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main}"
-EGO_URL="${EGO_URL:-https://extensions.gnome.org}"
 
 # Everything runs inside main, so a download that gets cut off does nothing.
 main() {
 
 remove=no
-slideshow=no
 for arg in "$@"; do
   case "$arg" in
     --remove) remove=yes ;;
-    --slideshow) slideshow=yes ;;
     *) echo "Unknown option: $arg" >&2; exit 1 ;;
   esac
 done
@@ -36,6 +31,7 @@ islands archipelago terraces
 arcs capsules scales orbs"
 DEST="${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds"
 
+# An earlier version could also set up a slideshow. These are only here so --remove can undo it.
 UUID=azwallpaper@azwallpaper.gitlab.com
 UUID_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
 SLIDES=/org/gnome/shell/extensions/azwallpaper
@@ -129,15 +125,6 @@ if [ "$remove" = yes ]; then
   exit 0
 fi
 
-if [ "$slideshow" = yes ]; then
-  for tool in curl dconf gnome-extensions gnome-shell; do
-    if ! command -v "$tool" >/dev/null; then
-      echo "Missing '$tool'. Install it and run this again." >&2
-      exit 1
-    fi
-  done
-fi
-
 HERE=""
 if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
   HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -161,87 +148,7 @@ mkdir -p "$DEST"
 for name in $NAMES; do
   install -m 644 "$TMP/twilight-$name.jpg" "$DEST/twilight-$name.jpg"
 done
-echo "Added 21 wallpapers. You can pick one in Settings > Appearance."
-
-[ "$slideshow" = yes ] || exit 0
-
-# Download the extension from extensions.gnome.org, matched to this GNOME version.
-download() {
-  local version info path
-  version="$(gnome-shell --version | grep -oE '[0-9]+' | head -n 1)"
-  info="$(curl -fsSL "$EGO_URL/extension-info/?uuid=$UUID&shell_version=$version")" || return 1
-  path="$(grep -oE '"download_url": *"[^"]+"' <<<"$info" | cut -d'"' -f4)" || return 1
-  curl -fsSL "$EGO_URL$path" -o "$TMP/extension.zip" || return 1
-  gnome-extensions install --force "$TMP/extension.zip" || return 1
-}
-
-echo
-added=no
-if [ -d "$UUID_DIR" ] || [ -d "/usr/share/gnome-shell/extensions/$UUID" ]; then
-  echo "Wallpaper Slideshow is already installed."
-elif download; then
-  added=yes
-  echo "Installed Wallpaper Slideshow."
-else
-  echo "Couldn't get Wallpaper Slideshow, so the slideshow wasn't set up. The wallpapers are still there." >&2
-  exit 1
-fi
-
-# The slideshow gets a folder of its own, so it only uses these.
-mkdir -p "$FOLDER"
-for name in $NAMES; do
-  install -m 644 "$TMP/twilight-$name.jpg" "$FOLDER/twilight-$name.jpg"
-done
-
-SETTINGS="$SLIDES/slideshow-queue-sort-type 'Random'
-$SLIDES/slideshow-queue-reshuffle-on-complete true
-$SLIDES/slideshow-slide-duration (24, 0, 0)
-$SLIDES/slideshow-use-absolute-time-for-duration true
-$SLIDES/slideshow-pause false
-$BACKGROUND/picture-options 'zoom'
-$SLIDES/slideshow-directory '$FOLDER'"
-
-# Remember the old values once, so running this again doesn't overwrite them.
-if [ ! -f "$BACKUP" ]; then
-  mkdir -p "$STATE_DIR"
-  : >"$STATE_DIR/notes"
-  if [ "$added" = yes ]; then echo added >>"$STATE_DIR/notes"; fi
-  case "$(read_list "$ENABLED")" in
-    *"'$UUID'"*) if [ "$added" = no ]; then echo was-on >>"$STATE_DIR/notes"; fi ;;
-  esac
-  {
-    while read -r key _; do
-      old="$(dconf read "$key")"
-      echo "$key ${old:-reset}"
-    done <<<"$SETTINGS"
-    for key in "$BACKGROUND/picture-uri" "$BACKGROUND/picture-uri-dark"; do
-      old="$(dconf read "$key")"
-      echo "$key ${old:-reset}"
-    done
-  } >"$BACKUP"
-fi
-
-# A queue saved for another folder would list pictures that aren't in this one.
-if [ "$(dconf read "$SLIDES/slideshow-directory")" != "'$FOLDER'" ]; then
-  for key in slideshow-queue slideshow-current-slide-index slideshow-current-wallpaper \
-    slideshow-timer-remaining slideshow-time-of-slide-start; do
-    dconf reset "$SLIDES/$key"
-  done
-fi
-while read -r key value; do
-  dconf write "$key" "$value"
-done <<<"$SETTINGS"
-
-# Turn it on, and take it off the list of extensions you've turned off, which wins.
-list="$(read_list "$ENABLED")"
-case "$list" in
-  *"'$UUID'"*) ;;
-  *) dconf write "$ENABLED" "[${list:+$list, }'$UUID']" ;;
-esac
-take_off "$DISABLED"
-
-echo "The slideshow is set up: a new wallpaper every 24 hours, in random order."
-echo "Log out and back in to start it."
+echo "Added 21 wallpapers. Pick one in Settings > Appearance."
 }
 
 main "$@"
