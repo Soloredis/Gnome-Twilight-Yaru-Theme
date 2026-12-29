@@ -133,6 +133,9 @@ $EXT/simple-weather/unit-preset 'us'
 $EXT/simple-taskbar/workspace-scroll-action 'do-nothing'
 $EXT/simple-taskbar/scroll-icon-action 'do-nothing'
 $EXT/simple-taskbar/task-manager-app 'org.gnome.SystemMonitor.desktop'
+$EXT/simple-taskbar/custom-indicator-colors-enabled true
+$EXT/simple-taskbar/focused-indicator-color '#0b4fb3'
+$EXT/simple-taskbar/unfocused-indicator-color '#222226'
 $EXT/simple-taskbar/start-menu-pinned-apps ['discord.desktop', 'com.unity.UnityHub.desktop', 'com.jetbrains.Rider.desktop', 'org.gnome.TextEditor.desktop', 'org.kde.krita.desktop', 'com.bitwig.BitwigStudio.desktop', 'org.gnome.Characters.desktop', 'org.gnome.Calculator.desktop', 'org.gnome.clocks.desktop', 'com.mattjakeman.ExtensionManager.desktop', 'org.gnome.SystemMonitor.desktop', 'org.gnome.Logs.desktop', 'org.libreoffice.LibreOffice.base.desktop', 'org.libreoffice.LibreOffice.calc.desktop', 'org.libreoffice.LibreOffice.impress.desktop', 'org.libreoffice.LibreOffice.draw.desktop', 'arch-update.desktop', 'org.gnome.Software.desktop', 'io.github.kolunmi.Bazaar.desktop']
 "
 

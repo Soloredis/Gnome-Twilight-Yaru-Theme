@@ -94,7 +94,7 @@ User Themes, Blur my Shell, Simple Desktop, SimpleWeather, Just Perfection, Mosa
 | Mosaic | Tiles windows automatically, 2 px gaps, 4 px border, no panel icon, resize shortcuts off |
 | Blur my Shell | No blur behind apps. Panel and dock blur whatever is behind them, not just the wallpaper. |
 | SimpleWeather | Left side of the panel, US units |
-| Simple Desktop | My pinned apps in the start menu, and System Monitor as the task manager. Scrolling over the taskbar no longer switches workspaces, as the workspace previews do that |
+| Simple Desktop | My pinned apps in the start menu, and System Monitor as the task manager. The dots under open apps are dark and the line under the active one is deep blue, so they show up on the light bar. Scrolling over the taskbar no longer switches workspaces, as the workspace previews do that |
 | GNOME | Teal accent, minimise and maximise buttons, no hot corner, no edge tiling (Mosaic does that) |
 
 ### Shortcuts
@@ -235,6 +235,7 @@ You don't need to do any of this by hand. It's here so you can check it, or fix 
 | | Start button | App grid icon, with a separator |
 | | Activities button | Hidden |
 | | Super key opens the start menu | Off, so it opens the overview |
+| Simple Desktop → Apps → Running Indicators | Color | Custom, with Focused Color `#0b4fb3` and Unfocused Color `#222226` |
 | Simple Desktop → Start Menu → Start Menu Options | Match Taskbar Theme | **Off** |
 | | Start Menu Theme | GNOME Shell |
 | SimpleWeather → Details | Theme | System |
