@@ -83,13 +83,13 @@ done <<'EOF'
 user-theme@gnome-shell-extensions.gcampax.github.com required User Themes
 blur-my-shell@aunetx required Blur my Shell
 simple-taskbar@sultech optional Simple Desktop
-simple-weather@romanlefler.com optional SimpleWeather
-just-perfection-desktop@just-perfection optional Just Perfection
+weatherornot@somepaulo.github.io optional Weather or Not
+sanket@narkagni optional Sanket
+gnome-ui-tune@itstime.tech optional Gnome 4x, 5x UI Improvements
 gnome-mosaic@jardon.github.com optional Mosaic
 rounded-window-corners@ztrahmet.github.io optional Rounded Window Corners Native
 appindicatorsupport@rgcjonas.gmail.com optional AppIndicator Support
 workspace-indicator@gnome-shell-extensions.gcampax.github.com optional Workspace Indicator
-caffeine@patapon.info optional Caffeine
 EOF
 
 # Path, then value ("reset" means the default).
@@ -101,14 +101,11 @@ $EXT/blur-my-shell/appfolder/style-dialogs reset
 $EXT/blur-my-shell/appfolder/override-background false
 $EXT/blur-my-shell/popup/pipeline-dialog-backdrop 'pipeline_default'
 $EXT/blur-my-shell/applications/blur false
-$EXT/just-perfection/activities-button false
-$EXT/just-perfection/events-button false
-$EXT/just-perfection/weather false
-$EXT/just-perfection/world-clock false
-$EXT/just-perfection/double-super-to-appgrid false
-$EXT/just-perfection/startup-status 0
-$EXT/just-perfection/workspace-switcher-should-show true
-$EXT/just-perfection/workspace-switcher-size 14
+$EXT/sanket/calendar-layout 'stacked'
+$EXT/sanket/notification-layout 'merged'
+$EXT/sanket/show-date-header true
+$EXT/sanket/show-events false
+$EXT/sanket/show-setup-hints false
 $EXT/gnome-mosaic/tile-by-default true
 $EXT/gnome-mosaic/show-indicator false
 $EXT/gnome-mosaic/gap-inner uint32 2
@@ -127,9 +124,7 @@ $EXT/gnome-mosaic/resize-shrink-left @as []
 $EXT/gnome-mosaic/resize-shrink-right @as []
 $EXT/gnome-mosaic/resize-shrink-up @as []
 $EXT/gnome-mosaic/resize-shrink-down @as []
-$EXT/simple-weather/panel-box 'left'
-$EXT/simple-weather/panel-offset 100.0
-$EXT/simple-weather/unit-preset 'us'
+$EXT/weatherornot/position 'left'
 $EXT/simple-taskbar/workspace-scroll-action 'do-nothing'
 $EXT/simple-taskbar/scroll-icon-action 'do-nothing'
 $EXT/simple-taskbar/task-manager-app 'org.gnome.SystemMonitor.desktop'
@@ -239,8 +234,10 @@ list="$(dconf read "$ENABLED")"
 list="${list#@as }"
 list="${list#[}"
 list="${list%]}"
-# These belong to MacOS-Style-Gnome and would get in the way here.
-for uuid in globalmenu@ShiroOSL.github.io sanket@narkagni; do
+# Global Menu belongs to MacOS-Style-Gnome and would get in the way here.
+# Earlier versions of this setup used the last two, and they clash with what replaced them.
+for uuid in globalmenu@ShiroOSL.github.io \
+  just-perfection-desktop@just-perfection simple-weather@romanlefler.com; do
   list="$(sed "s/'$uuid'\(, \)\{0,1\}//; s/, $//" <<<"$list")"
 done
 for uuid in "${ready[@]}"; do
@@ -273,7 +270,7 @@ if [ -d /usr/share/gnome-shell/extensions/tiling-assistant@ubuntu.com ]; then
 fi
 
 echo
-echo "All done. Log out and back in to finish, then set your city in SimpleWeather."
+echo "All done. Log out and back in to finish, then set your city in the GNOME Weather app."
 }
 
 main "$@"

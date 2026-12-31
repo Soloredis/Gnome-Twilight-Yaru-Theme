@@ -23,14 +23,14 @@ remove_extensions() {
   for uuid in \
     blur-my-shell@aunetx \
     simple-taskbar@sultech \
-    just-perfection-desktop@just-perfection \
+    gnome-ui-tune@itstime.tech \
     gnome-mosaic@jardon.github.com \
     rounded-window-corners@ztrahmet.github.io \
     workspace-indicator@gnome-shell-extensions.gcampax.github.com \
     appindicatorsupport@rgcjonas.gmail.com \
-    caffeine@patapon.info \
+    sanket@narkagni \
     user-theme@gnome-shell-extensions.gcampax.github.com \
-    simple-weather@romanlefler.com; do
+    weatherornot@somepaulo.github.io; do
     dir="$HOME/.local/share/gnome-shell/extensions/$uuid"
     if [ -d "$dir" ]; then
       gnome-extensions uninstall "$uuid" 2>/dev/null || rm -rf "$dir"

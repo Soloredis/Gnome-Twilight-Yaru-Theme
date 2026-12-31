@@ -15,7 +15,7 @@ It comes in three parts. **Part 2 is optional**, and it includes Part 1, so you 
 | | [Part 1: Theme only](#part-1-theme-only) | [Part 2: Full setup](#part-2-full-setup-optional) |
 | --- | --- | --- |
 | **For** | You like the look | You want my whole desktop |
-| **Extensions** | You install four | It downloads all ten |
+| **Extensions** | You install five | It downloads all ten |
 | **Changes** | The look of the panel, popups, taskbar, Files and Settings | That, plus tiling, shortcuts and other personal choices |
 | **Command** | `install.sh` | `full.sh` |
 
@@ -25,13 +25,17 @@ It comes in three parts. **Part 2 is optional**, and it includes Part 1, so you 
 
 ![Start menu](screenshots/start-menu.jpg)
 
-| Calendar | Quick Settings |
+| Calendar and weather | Quick Settings |
 | --- | --- |
-| ![Calendar and notifications](screenshots/calendar.jpg) | ![Quick Settings](screenshots/quick-settings.jpg) |
+| ![Calendar with the weather below it](screenshots/calendar.jpg) | ![Quick Settings](screenshots/quick-settings.jpg) |
 
-| Weather | Search |
-| --- | --- |
-| ![Weather popup](screenshots/weather.jpg) | ![Overview search](screenshots/search.jpg) |
+**Weather on the taskbar.** Click it to open GNOME Weather.
+
+![Temperature at the left end of the taskbar](screenshots/weather.jpg)
+
+**Search**
+
+![Overview search](screenshots/search.jpg)
 
 **Sidebar icons follow your accent colour.** This is yellow:
 
@@ -46,7 +50,12 @@ It comes in three parts. **Part 2 is optional**, and it includes Part 1, so you 
 | User Themes | Loads the theme (required) |
 | Blur my Shell | The light blur (required) |
 | Simple Desktop (Simple Taskbar) | The taskbar and start menu |
-| SimpleWeather | The weather popup (optional) |
+| Sanket | The narrow calendar with weather (optional) |
+| Weather or Not | The temperature on the taskbar (optional) |
+
+**Weather** comes from the GNOME Weather app. Install it if you don't have it, open it and add your city. The calendar and the taskbar both use that city, so you only set it once.
+
+This part doesn't change Sanket's or Weather or Not's own settings. To match the screenshots, set Sanket's calendar layout to **Stacked** and Weather or Not's position to **Left**.
 
 **2. Paste this into a terminal:**
 
@@ -72,7 +81,7 @@ You don't need to run Part 1 first or install any extensions yourself. This does
 curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/full.sh | bash
 ```
 
-Log out and back in, then set your city in SimpleWeather.
+Log out and back in, then add your city in the GNOME Weather app. The calendar and the taskbar both use that city, so you only set it once. If you don't have GNOME Weather, install it first.
 
 To leave general GNOME settings alone (accent colour, window buttons, shortcuts and so on), use this instead:
 
@@ -84,16 +93,17 @@ It downloads the extensions from [extensions.gnome.org](https://extensions.gnome
 
 ### Extensions
 
-User Themes, Blur my Shell, Simple Desktop, SimpleWeather, Just Perfection, Mosaic, Rounded Window Corners Native, AppIndicator and KStatusNotifierItem Support, Workspace Indicator (the workspace previews in the taskbar), and Caffeine (keeps the screen awake).
+User Themes, Blur my Shell, Simple Desktop, Weather or Not (the temperature on the taskbar), Sanket (the calendar), Gnome 4x, 5x UI Improvements (the overview), Mosaic, Rounded Window Corners Native, AppIndicator and KStatusNotifierItem Support, and Workspace Indicator (the workspace previews in the taskbar).
 
 ### Settings on top of the theme
 
 | Where | What |
 | --- | --- |
-| Just Perfection | Hides Activities, and the events, weather and world clocks in the calendar. Starts on the desktop. Workspace previews always show in the overview, at 14%. Double-tapping Super no longer opens the app grid. |
+| Sanket | One narrow column: the date, the calendar, then the weather. Calendar events are hidden, and notifications are in Quick Settings |
+| UI Improvements | Workspace previews always show in the overview, at double GNOME's usual size. The search box stays hidden until you start typing. These are its defaults |
 | Mosaic | Tiles windows automatically, 2 px gaps, 4 px border, no panel icon, resize shortcuts off |
 | Blur my Shell | No blur behind apps. Panel and dock blur whatever is behind them, not just the wallpaper. |
-| SimpleWeather | Left side of the panel, US units |
+| Weather or Not | Left end of the taskbar |
 | Simple Desktop | My pinned apps in the start menu, and System Monitor as the task manager. The dots under open apps are dark and the line under the active one is deep blue, so they show up on the light bar. Scrolling over the taskbar no longer switches workspaces, as the workspace previews do that |
 | GNOME | Teal accent, minimise and maximise buttons, no hot corner, no edge tiling (Mosaic does that) |
 
@@ -167,6 +177,16 @@ To get any of these back, run the same command with `enable`. The installers rem
 
 Run the same install command again.
 
+**Installed this before 31 December 2026?** Just Perfection, SimpleWeather and Caffeine aren't part of it any more. Updating turns the first two off, because they clash with what replaced them, and leaves Caffeine alone. To delete any you don't want:
+
+```bash
+gnome-extensions uninstall just-perfection-desktop@just-perfection
+gnome-extensions uninstall simple-weather@romanlefler.com
+gnome-extensions uninstall caffeine@patapon.info
+```
+
+Then log out and back in.
+
 ## Switching looks
 
 I have two setups: [Twilight-Yaru](https://github.com/Soloredis/Gnome-Twilight-Yaru-Theme) (light blurred taskbar, dark text) and [MacOS-Style-Gnome](https://github.com/Soloredis/MacOS-Style-Gnome) (top bar and dock).
@@ -238,7 +258,6 @@ You don't need to do any of this by hand. It's here so you can check it, or fix 
 | Simple Desktop → Apps → Running Indicators | Color | Custom, with Focused Color `#0b4fb3` and Unfocused Color `#222226` |
 | Simple Desktop → Start Menu → Start Menu Options | Match Taskbar Theme | **Off** |
 | | Start Menu Theme | GNOME Shell |
-| SimpleWeather → Details | Theme | System |
 | Files and Settings | Sidebar icons | Accent colour |
 | | List hover | Slightly stronger |
 | Files | Sidebar | Slightly see-through |
@@ -282,7 +301,7 @@ That setting only counts when **Match Taskbar Theme** is off, so the installer t
 
 **The start menu is dark.** In Simple Desktop's start menu options, turn off **Match Taskbar Theme** and set **Start Menu Theme** to **GNOME Shell**.
 
-**Some weather text is white.** Turn SimpleWeather off and on again. It picks some colours when it starts, which can be before the theme loads.
+**No weather shows.** Open the GNOME Weather app and add your city. Install the app first if you don't have it.
 
 **Window previews on the taskbar are dark.** That's expected. Simple Desktop sets those colours itself, and a theme can't override them.
 
@@ -293,7 +312,6 @@ That setting only counts when **Match Taskbar Theme** is off, so the installer t
 Clone the repo first. The panel and popups are in `theme/Twilight-Yaru/gnome-shell/gnome-shell.css`:
 
 - **Text colour:** change `#222226`.
-- **Weather card:** change `0.35`. Lower shows more blur, higher is whiter.
 
 The Files and Settings changes are in `theme/gtk-4.0/tweaks.css`:
 

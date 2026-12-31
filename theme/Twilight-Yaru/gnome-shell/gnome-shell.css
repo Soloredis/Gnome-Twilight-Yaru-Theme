@@ -38,30 +38,3 @@
 .simple-taskbar-separator {
   box-shadow: inset 0 0 0 50px rgba(0, 0, 0, 0.35);
 }
-
-/* SimpleWeather: popup text */
-.swa-day StLabel,
-.swa-night StLabel,
-.swa-day StIcon,
-.swa-night StIcon,
-.swa-provider-credit {
-  color: #222226;
-}
-
-/* SimpleWeather: forecast card and buttons. Lower the last number to show more blur. */
-.swa-day .button,
-.swa-night .button {
-  background-color: rgba(255, 255, 255, 0.35);
-}
-
-.swa-day .button:hover,
-.swa-night .button:hover {
-  background-color: rgba(255, 255, 255, 0.55);
-}
-
-/* SimpleWeather: dark pill behind the white page dots */
-.sw-carousel-indic {
-  background-color: rgba(0, 0, 0, 0.3);
-  border-radius: 99px;
-  padding: 4px 8px;
-}
