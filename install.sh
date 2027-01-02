@@ -60,8 +60,12 @@ case "${THEME_DIR,,}" in
   *dark*) echo "Note: your home folder's name contains 'dark', so Blur my Shell will treat this theme as dark." ;;
 esac
 
-extension_dir simple-taskbar@sultech >/dev/null ||
-  echo "Note: Simple Desktop isn't installed. Its settings will apply once you add it."
+while read -r uuid name; do
+  extension_dir "$uuid" >/dev/null || echo "Note: $name isn't installed. Its settings will apply once you add it."
+done <<'EOF'
+simple-taskbar@sultech Simple Desktop
+simple-weather@romanlefler.com SimpleWeather
+EOF
 
 # Take this theme's block out of gtk.css, leaving anything else in it alone.
 remove_app_tweaks() {
@@ -117,6 +121,7 @@ $EXT/simple-taskbar/activities-button-visible false
 $EXT/simple-taskbar/start-menu-super-key false
 $EXT/simple-taskbar/start-menu-follow-panel-theme false
 $EXT/simple-taskbar/start-menu-theme 'shell'
+$EXT/simple-weather/theme reset
 $EXT/user-theme/name '$THEME'
 "
 

@@ -30,7 +30,7 @@ remove_extensions() {
     appindicatorsupport@rgcjonas.gmail.com \
     sanket@narkagni \
     user-theme@gnome-shell-extensions.gcampax.github.com \
-    weatherornot@somepaulo.github.io; do
+    simple-weather@romanlefler.com; do
     dir="$HOME/.local/share/gnome-shell/extensions/$uuid"
     if [ -d "$dir" ]; then
       gnome-extensions uninstall "$uuid" 2>/dev/null || rm -rf "$dir"

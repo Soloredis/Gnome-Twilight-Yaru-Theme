@@ -83,7 +83,7 @@ done <<'EOF'
 user-theme@gnome-shell-extensions.gcampax.github.com required User Themes
 blur-my-shell@aunetx required Blur my Shell
 simple-taskbar@sultech optional Simple Desktop
-weatherornot@somepaulo.github.io optional Weather or Not
+simple-weather@romanlefler.com optional SimpleWeather
 sanket@narkagni optional Sanket
 gnome-ui-tune@itstime.tech optional Gnome 4x, 5x UI Improvements
 gnome-mosaic@jardon.github.com optional Mosaic
@@ -124,7 +124,9 @@ $EXT/gnome-mosaic/resize-shrink-left @as []
 $EXT/gnome-mosaic/resize-shrink-right @as []
 $EXT/gnome-mosaic/resize-shrink-up @as []
 $EXT/gnome-mosaic/resize-shrink-down @as []
-$EXT/weatherornot/position 'left'
+$EXT/simple-weather/panel-box 'left'
+$EXT/simple-weather/panel-offset 100.0
+$EXT/simple-weather/unit-preset 'us'
 $EXT/simple-taskbar/workspace-scroll-action 'do-nothing'
 $EXT/simple-taskbar/scroll-icon-action 'do-nothing'
 $EXT/simple-taskbar/task-manager-app 'org.gnome.SystemMonitor.desktop'
@@ -242,7 +244,7 @@ list="${list%]}"
 # Global Menu belongs to MacOS-Style-Gnome and would get in the way here.
 # Earlier versions of this setup used the last two, and they clash with what replaced them.
 for uuid in globalmenu@ShiroOSL.github.io \
-  just-perfection-desktop@just-perfection simple-weather@romanlefler.com; do
+  just-perfection-desktop@just-perfection weatherornot@somepaulo.github.io; do
   list="$(sed "s/'$uuid'\(, \)\{0,1\}//; s/, $//" <<<"$list")"
 done
 for uuid in "${ready[@]}"; do
@@ -275,7 +277,7 @@ if [ -d /usr/share/gnome-shell/extensions/tiling-assistant@ubuntu.com ]; then
 fi
 
 echo
-echo "All done. Log out and back in to finish, then set your city in the GNOME Weather app."
+echo "All done. Log out and back in to finish, then set your city in SimpleWeather."
 }
 
 main "$@"
